@@ -60,7 +60,9 @@ TEST_CASE( "Making sure arguments from GUI to Engine are correctly parsed", "[Pa
 
       {"position", {} },
       {"position fen moves sadha", {{"fen", ""}, {"moves", "sadha"}} },
-      {"position startpos moves sadha", {{"startpos", ""}, {"moves", "sadha"}} }
+      {"position startpos moves sadha", {{"startpos", ""}, {"moves", "sadha"}} },
+
+      {"go wtime 8153 btime 8080 winc 80 binc 80", {{"wtime", "8153"}, {"btime", "8080"}, {"winc", "80"}, {"binc", "80"}}}
   };
 
   for (const auto entry : inputs) { // this runs a few rounds before error.
