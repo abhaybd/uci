@@ -1,4 +1,4 @@
-#include "catch.hpp"
+#include <catch2/catch_test_macros.hpp>
 #include "uci/Parser.h"
 #include "uci/events.h"
 
@@ -68,6 +68,7 @@ TEST_CASE( "Making sure arguments from GUI to Engine are correctly parsed", "[Pa
   for (const auto entry : inputs) { // this runs a few rounds before error.
     auto a = parser.parseInputForArguments(entry.first);
     auto b = entry.second;
+    INFO(entry.first);
     REQUIRE(a == b);
   }
 }

@@ -8,4 +8,4 @@ list(REMOVE_ITEM uci_code_testsfiles "${CMAKE_CURRENT_SOURCE_DIR}/../src/main.cp
 
 add_executable(uci_code_tests  ${uci_code_testsfiles})
 
-target_link_libraries(uci_code_tests -lpthread)
+target_link_libraries(uci_code_tests -lpthread Catch2::Catch2WithMain)
