@@ -4,6 +4,7 @@
 // cpp dependencies
 #include <sstream>
 #include <algorithm>
+#include <unordered_set>
 
 // local dependencies
 #include "uci/events.h"
@@ -64,6 +65,14 @@ std::map<std::string, std::string> Parser::parseInputForArguments(std::string in
 
   const auto cmdEntry = this->commands.find(command);
   auto &vecHolder = cmdEntry->second;
+
+  std::unordered_set<std::string> subcommands;
+  for (const auto &v : vecHolder) {
+    if (!v.empty()) {
+      subcommands.insert(v[0]);
+    }
+  }
+
   for (int i = 0; i < vecHolder.size(); i++) {
     auto &v = vecHolder.at(i);
 
@@ -84,6 +93,12 @@ std::map<std::string, std::string> Parser::parseInputForArguments(std::string in
     int j = 1;
     while (request >> nextWord) {
       //std::cout << request.str() << std::endl;
+      if (subcommands.count(nextWord)) {
+        // the next word is a subcommand, reset the loop and start over
+        firstWord = nextWord;
+        i = -1;
+        break;
+      }
 
       if (j < v.size() && v.at(j) == nextWord) {
         // the next word is a key, store the existing value to the old key and clear it.
@@ -105,7 +120,9 @@ std::map<std::string, std::string> Parser::parseInputForArguments(std::string in
     arguments[key] = value;
 
     // finished
-    break;
+    if (request.eof()) {
+      break;
+    }
   }
 
   return arguments;
